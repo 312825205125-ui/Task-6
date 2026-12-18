@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Megthiran Intern Companion App - Task 6</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0 0 10px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 25px auto;
+            padding: 15px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000012;
+        }
+
+        h2 {
+            color: #1d4ed8;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 11px 18px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            margin: 5px 3px;
+        }
+
+        button:hover {
+            background: #1e40af;
+        }
+
+        .result {
+            background: #eff6ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 12px;
+            min-height: 45px;
+            white-space: pre-wrap;
+        }
+
+        .status {
+            padding: 12px;
+            border-radius: 7px;
+            margin: 8px 0;
+            background: #f1f5f9;
+        }
+
+        .success {
+            color: #15803d;
+        }
+
+        footer {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            margin-top: 30px;
+        }
+
+        @media(max-width:600px) {
+            .container {
+                padding: 10px;
+            }
+
+            .card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Megthiran Intern Companion App</h1>
+        <p>Task 6: AI Integration, Testing & Production Release</p>
+    </header>
+
+    <div class="container">
+
+        <!-- AI ASSISTANT -->
+        <div class="card">
+            <h2>🤖 AI Internship Assistant</h2>
+            <p>Ask questions related to internships, projects and professional skills.</p>
+
+            <input type="text" id="question" placeholder="Enter your question here...">
+
+            <button onclick="askAI()">Ask Assistant</button>
+            <button onclick="clearChat()">Clear</button>
+
+            <div class="result" id="answer">
+                Welcome! I am your Internship Assistant.
+                Ask me anything about your internship.
+            </div>
+            <small>Demo assistant using local response logic.</small>
+        </div>
+
+        <!-- INTERNSHIP PROGRESS -->
+        <div class="card">
+            <h2>📚 Internship Progress</h2>
+
+            <label>Enter your completed task:</label>
+
+            <input type="text" id="taskName" placeholder="Example: Task 6 - AI Integration">
+
+            <button onclick="saveTask()">Save Progress</button>
+
+            <div class="result" id="taskList">
+                No tasks completed yet.
+            </div>
+        </div>
+
+        <!-- TESTING -->
+        <div class="card">
+            <h2>🧪 Application Testing</h2>
+            <p>Run basic functional tests for the application.</p>
+
+            <button onclick="runTests()">Run All Tests</button>
+
+            <div id="testResults" class="result">
+                Testing has not started.
+            </div>
+        </div>
+
+        <!-- NETWORK STATUS -->
+        <div class="card">
+            <h2>🌐 Network Status</h2>
+            <div id="networkStatus" class="status">
+                Checking connection...
+            </div>
+        </div>
+
+        <!-- PRODUCTION RELEASE -->
+        <div class="card">
+            <h2>🚀 Production Release Checklist</h2>
+
+            <div id="releaseChecklist">
+                <label><input type="checkbox" class="release"> AI feature tested</label><br><br>
+                <label><input type="checkbox" class="release"> Forms validated</label><br><br>
+                <label><input type="checkbox" class="release"> Local data storage tested</label><br><br>
+                <label><input type="checkbox" class="release"> Mobile responsive design checked</label><br><br>
+                <label><input type="checkbox" class="release"> Functional tests passed</label><br><br>
+                <label><input type="checkbox" class="release"> Security and API configuration reviewed</label><br><br>
+            </div>
+
+            <button onclick="checkRelease()">Check Release Readiness</button>
+
+            <div class="result" id="releaseResult">
+                Complete the checklist to check release readiness.
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>Megthiran Intern Companion App</p>
+        <p>Task 6 | AI Integration | Testing | Production Release</p>
+    </footer>
+
+    <script>
+
+        // ----------------------------------
+        // AI INTERNSHIP ASSISTANT
+        // ----------------------------------
+
+        function askAI() {
+
+            let question = document.getElementById("question")
+                .value.trim().toLowerCase();
+
+            let answer = document.getElementById("answer");
+
+            if (question === "") {
+                answer.innerText = "Please enter a question.";
+                return;
+            }
+
+            let response = "";
+
+            if (question.includes("internship")) {
+                response = "An internship provides practical experience and helps students develop professional skills.";
+            }
+
+            else if (question.includes("project")) {
+                response = "To complete a project successfully, identify the requirements, plan the work, develop the application, test it and prepare documentation.";
+            }
+
+            else if (question.includes("resume")) {
+                response = "A good resume should include your education, technical skills, projects, internship experience and achievements.";
+            }
+
+            else if (question.includes("interview")) {
+                response = "Prepare for an interview by learning about the company, revising technical concepts and practising communication skills.";
+            }
+
+            else if (question.includes("html")) {
+                response = "HTML is used to structure web pages. It provides elements such as headings, paragraphs, forms, buttons and links.";
+            }
+
+            else if (question.includes("css")) {
+                response = "CSS is used to style web pages. It controls colours, layouts, fonts, spacing and responsive design.";
+            }
+
+            else if (question.includes("javascript")) {
+                response = "JavaScript makes websites interactive. It handles events, validation, calculations and dynamic content.";
+            }
+
+            else if (question.includes("task")) {
+                response = "Break your internship task into smaller steps, complete each step, test your work and document the results.";
+            }
+
+            else if (question.includes("skill")) {
+                response = "Important internship skills include communication, teamwork, problem-solving, time management and technical knowledge.";
+            }
+
+            else if (question.includes("thank")) {
+                response = "You're welcome! Keep learning and developing your skills.";
+            }
+
+            else {
+                response = "I can help with internship guidance, projects, HTML, CSS, JavaScript, resumes, interviews and professional skills. Please ask a related question.";
+            }
+
+            answer.innerText = "Assistant: " + response;
+
+            document.getElementById("question").value = "";
+        }
+
+
+        // ----------------------------------
+        // CLEAR CHAT
+        // ----------------------------------
+
+        function clearChat() {
+
+            document.getElementById("question").value = "";
+
+            document.getElementById("answer").innerText =
+                "Welcome! I am your Internship Assistant.";
+        }
+
+
+        // ----------------------------------
+        // SAVE INTERNSHIP PROGRESS
+        // ----------------------------------
+
+        function saveTask() {
+
+            let task = document.getElementById("taskName")
+                .value.trim();
+
+            if (task === "") {
+                alert("Please enter a task name.");
+                return;
+            }
+
+            let tasks = JSON.parse(
+                localStorage.getItem("internTasks") || "[]"
+            );
+
+            tasks.push(task);
+
+            localStorage.setItem(
+                "internTasks",
+                JSON.stringify(tasks)
+            );
+
+            document.getElementById("taskName").value = "";
+
+            displayTasks();
+        }
+
+
+        // ----------------------------------
+        // DISPLAY SAVED TASKS
+        // ----------------------------------
+
+        function displayTasks() {
+
+            let tasks = JSON.parse(
+                localStorage.getItem("internTasks") || "[]"
+            );
+
+            let output = document.getElementById("taskList");
+
+            if (tasks.length === 0) {
+                output.innerText = "No tasks completed yet.";
+                return;
+            }
+
+            output.innerHTML = "<strong>Completed Tasks:</strong><br><br>";
+
+            tasks.forEach(function (task, index) {
+
+                let item = document.createElement("div");
+
+                item.textContent = (index + 1) + ". " + task;
+
+                output.appendChild(item);
+
+            });
+        }
+
+
+        // ----------------------------------
+        // APPLICATION TESTING
+        // ----------------------------------
+
+        function runTests() {
+
+            let results = [];
+
+            function test(name, condition) {
+
+                results.push(
+                    (condition ? "PASS ✓ " : "FAIL ✗ ") + name
+                );
+
+            }
+
+            // Test 1: AI function
+            test(
+                "AI assistant function exists",
+                typeof askAI === "function"
+            );
+
+            // Test 2: Task storage
+            try {
+
+                localStorage.setItem("testData", "Working");
+
+                test(
+                    "Local storage functionality",
+                    localStorage.getItem("testData") === "Working"
+                );
+
+                localStorage.removeItem("testData");
+
+            } catch (error) {
+
+                test("Local storage functionality", false);
+
+            }
+
+            // Test 3: Input validation
+            test(
+                "Question input exists",
+                document.getElementById("question") !== null
+            );
+
+            // Test 4: Progress section
+            test(
+                "Internship progress section exists",
+                document.getElementById("taskList") !== null
+            );
+
+            // Test 5: Testing interface
+            test(
+                "Testing interface exists",
+                document.getElementById("testResults") !== null
+            );
+
+            let passed = results.filter(
+                result => result.startsWith("PASS")
+            ).length;
+
+            let failed = results.length - passed;
+
+            document.getElementById("testResults").innerHTML =
+                results.join("<br>") +
+                "<br><br><strong>Total Tests: " + results.length +
+                "<br>Passed: " + passed +
+                "<br>Failed: " + failed + "</strong>";
+
+        }
+
+
+        // ----------------------------------
+        // NETWORK CONNECTION STATUS
+        // ----------------------------------
+
+        function updateNetwork() {
+
+            let status = document.getElementById("networkStatus");
+
+            if (navigator.onLine) {
+
+                status.innerHTML =
+                    "🟢 Internet connection available";
+
+            } else {
+
+                status.innerHTML =
+                    "🔴 Offline mode - Local features remain available";
+
+            }
+        }
+
+        window.addEventListener("online", updateNetwork);
+
+        window.addEventListener("offline", updateNetwork);
+
+
+        // ----------------------------------
+        // PRODUCTION RELEASE CHECK
+        // ----------------------------------
+
+        function checkRelease() {
+
+            let checks = document.querySelectorAll(".release");
+
+            let completed = 0;
+
+            checks.forEach(function (check) {
+
+                if (check.checked) {
+                    completed++;
+                }
+
+            });
+
+            let total = checks.length;
+
+            let result = document.getElementById("releaseResult");
+
+            if (completed === total) {
+
+                result.innerHTML =
+                    "✓ All checklist items completed.<br>" +
+                    "The application is ready for final release review.";
+
+            } else {
+
+                result.innerHTML =
+                    "Completed: " + completed + " / " + total +
+                    "<br>Please complete the remaining release checks.";
+
+            }
+
+        }
+
+
+        // ----------------------------------
+        // INITIALIZE APPLICATION
+        // ----------------------------------
+
+        displayTasks();
+
+        updateNetwork();
+
+    </script>
+
+</body>
+
+</html>
